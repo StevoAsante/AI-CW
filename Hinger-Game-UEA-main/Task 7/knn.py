@@ -19,6 +19,10 @@ def euclidean_distance(first, second):
     if len(first) != len(second):
         raise ValueError("Both examples must contain the same number of features.")
 
+    # Empty examples have no features to compare, so a distance cannot be calculated.
+    if not first:
+        raise ValueError("Examples must contain at least one feature.")
+
     # Squaring the differences prevents negative values from cancelling each other out.
     squared_differences = sum(
         (a - b) ** 2 for a, b in zip(first, second)
@@ -34,6 +38,10 @@ def manhattan_distance(first, second):
     if len(first) != len(second):
         raise ValueError("Both examples must contain the same number of features.")
 
+    # Empty examples have no features to compare, so a distance cannot be calculated.
+    if not first:
+        raise ValueError("Examples must contain at least one feature.")
+
     return sum(
         abs(a - b) for a, b in zip(first, second)
     )
@@ -42,6 +50,9 @@ def manhattan_distance(first, second):
 # Find the k closest training examples to one example we want to classify.
 # Keeping the distance calculation separate allows us to test different distance measures.
 def get_neighbours(training_data, test_example, k, distance_function):
+    # Without training examples, there is nothing to compare against.
+    if not training_data:
+        raise ValueError("The training dataset cannot be empty.")
     # k must be positive and cannot exceed the available training examples.
     if k <= 0 or k > len(training_data):
         raise ValueError("k must be between 1 and the number of training examples.")

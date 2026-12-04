@@ -146,10 +146,10 @@ def create_decision_tree(criterion="gini", max_depth=None):
     )
 
     return decision_tree
-    
+
 
 # Create a Perceptron with settings that can be adjusted during optimisation.
-def create_perceptron(max_iter=1000, learning_rate=0.01):
+def create_perceptron(max_iter=1000, learning_rate=1.0):
 
     # The learning rate controls how much the Perceptron adjusts its weights.
     # max_iter limits how many training iterations it can perform.
@@ -197,7 +197,7 @@ def evaluate_knn(X, y, cross_validation, k, distance_function):
     return fold_scores
 
 
-# Run a quick check to make sure the dataset split is working correctly.
+# Run the full training, optimisation and evaluation workflow when this file is executed directly.
 if __name__ == "__main__":
     rows = load_dataset()
     X, y, feature_names = prepare_data(rows)
@@ -229,7 +229,7 @@ if __name__ == "__main__":
     # Keep all 26 letters in the same order across all three confusion matrices.
     letter_labels = sorted(set(y))
 
-    
+
     # Show how many photographs are available for each sign-language letter.
     letter_counts = [
         y.count(letter)
@@ -245,8 +245,8 @@ if __name__ == "__main__":
     plt.ylabel("Number of Photographs")
 
     plt.tight_layout()
-    # Save the class distribution so it can be included in the coursework report.
-    plt.savefig(Path(__file__).resolve().parent / "plots" / "class_distribution.png")
+    # Save the class distribution inside the shared plots folder.
+    plt.savefig(PLOTS_PATH / "class_distribution.png")
     plt.close()
 
     print("Total examples:", len(X))
@@ -289,7 +289,7 @@ if __name__ == "__main__":
         "k-NN baseline mean cross-validation accuracy:",
         round(sum(knn_baseline_scores) / len(knn_baseline_scores), 4)
     )
-    
+
 
     # Test different neighbour counts and distance metrics to improve k-NN.
     neighbour_values = [1, 3, 5, 7, 9]
@@ -347,8 +347,8 @@ if __name__ == "__main__":
     plt.ylim(0, 1)
 
     plt.tight_layout()
-    # Save the k-NN tuning results so the different configurations can be compared.
-    plt.savefig(Path(__file__).resolve().parent / "plots" / "knn_optimisation.png")
+    # Save the k-NN tuning results inside the shared plots folder.
+    plt.savefig(PLOTS_PATH / "knn_optimisation.png")
     plt.close()
 
 
@@ -388,15 +388,15 @@ if __name__ == "__main__":
 
 
 
-    # Measure performance on training examples for comparison with test results.
+    # Measure training performance without allowing examples to match themselves.
     best_knn_training_predictions = [
         predict(
-            best_knn_training_data,
+            best_knn_training_data[:index] + best_knn_training_data[index + 1:],
             example,
             k=best_knn_k,
             distance_function=best_knn_distance
         )
-        for example in X_train
+        for index, example in enumerate(X_train)
     ]
 
     best_knn_training_accuracy = sum(
@@ -405,7 +405,7 @@ if __name__ == "__main__":
     ) / len(y_train)
 
     print(
-        "Optimised k-NN training accuracy:",
+        "Optimised k-NN leave-one-out training accuracy:",
         round(best_knn_training_accuracy, 4)
     )
 
@@ -487,8 +487,8 @@ if __name__ == "__main__":
 
     plt.title("Custom k-NN Confusion Matrix")
     plt.tight_layout()
-    # Save the confusion matrix to show which letters k-NN recognises or confuses.
-    plt.savefig(Path(__file__).resolve().parent / "plots" / "knn_confusion_matrix.png")
+    # Save the k-NN confusion matrix inside the shared plots folder.
+    plt.savefig(PLOTS_PATH / "knn_confusion_matrix.png")
     plt.close()
 
 
@@ -606,17 +606,20 @@ if __name__ == "__main__":
     plt.figure(figsize=(12, 6))
     plt.bar(perceptron_config_labels, perceptron_config_accuracies)
 
+    # Rotate the labels so all 12 parameter combinations remain readable.
+    plt.xticks(rotation=45, ha="right")
+
     plt.title("Perceptron Hyperparameter Optimisation")
     plt.xlabel("Maximum Iterations and Learning Rate")
     plt.ylabel("Mean 5-Fold Cross-Validation Accuracy")
     plt.ylim(0, 1)
 
     plt.tight_layout()
-    # Save the Perceptron tuning results for comparison in the coursework report.
-    plt.savefig(Path(__file__).resolve().parent / "plots" / "perceptron_optimisation.png")
+    # Save the Perceptron tuning results inside the shared plots folder.
+    plt.savefig(PLOTS_PATH / "perceptron_optimisation.png")
     plt.close()
-    
-    
+
+
     # Select the Perceptron settings with the highest mean validation accuracy.
     best_perceptron_result = max(
         perceptron_results,
@@ -724,8 +727,8 @@ if __name__ == "__main__":
 
     plt.title("Perceptron Confusion Matrix")
     plt.tight_layout()
-    # Save the Perceptron confusion matrix for the coursework report.
-    plt.savefig(Path(__file__).resolve().parent / "plots" / "perceptron_confusion_matrix.png")
+    # Save the Perceptron confusion matrix inside the shared plots folder.
+    plt.savefig(PLOTS_PATH / "perceptron_confusion_matrix.png")
     plt.close()
 
 
@@ -787,11 +790,11 @@ if __name__ == "__main__":
     plt.ylim(0, 1)
 
     plt.tight_layout()
-    # Save the Decision Tree tuning results for the coursework report.
-    plt.savefig(Path(__file__).resolve().parent / "plots" / "decision_tree_optimisation.png")
+    # Save the Decision Tree tuning results inside the shared plots folder.
+    plt.savefig(PLOTS_PATH / "decision_tree_optimisation.png")
     plt.close()
-    
-    
+
+
     # Identify the configuration with the highest mean validation accuracy.
     best_result = max(
         optimisation_results,
@@ -895,8 +898,8 @@ if __name__ == "__main__":
 
     plt.title("Decision Tree Confusion Matrix")
     plt.tight_layout()
-    # Save the Decision Tree confusion matrix for the coursework report.
-    plt.savefig(Path(__file__).resolve().parent / "plots" / "decision_tree_confusion_matrix.png")
+    # Save the Decision Tree confusion matrix inside the shared plots folder.
+    plt.savefig(PLOTS_PATH / "decision_tree_confusion_matrix.png")
     plt.close()
 
 
@@ -931,6 +934,6 @@ if __name__ == "__main__":
         )
 
     plt.tight_layout()
-    # Save the final comparison so all three classifiers can be compared in the report.
-    plt.savefig(Path(__file__).resolve().parent / "plots" / "classifier_comparison.png")
+    # Save the final comparison inside the shared plots folder.
+    plt.savefig(PLOTS_PATH / "classifier_comparison.png")
     plt.close()

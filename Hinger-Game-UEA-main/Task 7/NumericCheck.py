@@ -1,16 +1,25 @@
-""" Check the numeric ranges of features in the dataset 
+# Group: B26
+# Student IDs:
+# 100457714
+# 100500854
+# 100464375
+# 100501057
 
-This script reads the final dataset and 
-checks the minimum and maximum values of each feature column. 
-It helps ensure that the features are within expected ranges and 
+
+
+""" Check the numeric ranges of features in the dataset
+
+This script reads the final dataset and
+checks the minimum and maximum values of each feature column.
+It helps ensure that the features are within expected ranges and
 can be used effectively by the classifier.
 
-k-NN uses distances to decide which photographs are most similar. 
-If some measurements have much larger numerical ranges than others, 
+k-NN uses distances to decide which photographs are most similar.
+If some measurements have much larger numerical ranges than others,
 they can have a disproportionate influence on those distances.
 """
 
-python3 - <<'PY'
+
 import csv
 from pathlib import Path
 
@@ -47,4 +56,3 @@ for column in feature_columns:
     )
 
 print("\nTotal feature columns checked:", len(feature_columns))
-PY

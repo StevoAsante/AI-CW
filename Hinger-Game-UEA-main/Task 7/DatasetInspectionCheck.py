@@ -1,3 +1,12 @@
+# Group: B26
+# Student IDs:
+# 100457714
+# 100500854
+# 100464375
+# 100501057
+
+
+
 """
 This script inspects the Task456 dataset to provide an overview of its contents.
 It counts the number of photographs, columns, and examples per letter and per student.
@@ -9,7 +18,7 @@ The dataset is expected to be in CSV format with the following columns:
 - filename: The filename of the photograph.
 - label: The letter label associated with the photograph.
 
-The script reads the dataset from Task456/features_final.csv and 
+The script reads the dataset from Task456/features_final.csv and
 outputs the following information:
 - Total number of photographs in the dataset.
 - Total number of columns in the dataset.
@@ -25,13 +34,13 @@ When it runs, it should tell us:
 3. Photographs per letter: whether the dataset is balanced across A–Z.
 4. Photographs per student: how the examples are distributed between group members.
 5. Missing values: whether any records have empty fields.
-The student counts will also matter later: we need to think carefully about how to split 
+The student counts will also matter later: we need to think carefully about how to split
 the data so that we don't accidentally make our model look better than it really is.
 
 """
 
 
-python3 - <<'PY'
+
 import csv
 from pathlib import Path
 from collections import Counter
@@ -83,4 +92,3 @@ print({column: count for column, count in missing_values.items() if count > 0}
 print("\nFIRST DATA ROW")
 print("--------------")
 print(rows[0] if rows else "The dataset is empty")
-PY

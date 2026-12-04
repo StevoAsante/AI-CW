@@ -1,17 +1,25 @@
+# Group: B26
+# Student IDs:
+# 100457714
+# 100500854
+# 100464375
+# 100501057
+
+
 """
-This script checks for duplicate filenames in the final dataset and 
+This script checks for duplicate filenames in the final dataset and
 counts the number of examples contributed by each student for each letter.
-It helps ensure that the dataset is clean and that each student has contributed 
+It helps ensure that the dataset is clean and that each student has contributed
 a balanced number of examples to the dataset.
 
-check whether the same image filename appears more than once and 
-how many examples each student contributed for each letter. 
+check whether the same image filename appears more than once and
+how many examples each student contributed for each letter.
 This helps us understand the dataset before splitting it.
 """
 
 
 
-python3 - <<'PY'
+
 import csv
 from pathlib import Path
 from collections import Counter, defaultdict
@@ -44,5 +52,3 @@ for student, counts in sorted(student_letters.items()):
     for letter in "ABCDEFGHIJKLMNOPQRSTUVWXYZ":
         print(f"{letter}: {counts[letter]}", end=" | ")
     print()
-
-PY 
